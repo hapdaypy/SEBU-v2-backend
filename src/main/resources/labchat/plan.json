@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "properties": {
+    "requiredCriteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {"type":"string","enum":["RESEARCH","REVIEW"]},
+          "condition": {"type":"string"},
+          "equivalents": {"type":"array","items":{"type":"string"}}
+        },
+        "required":["kind","condition","equivalents"],
+        "additionalProperties":false
+      }
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "TOPIC",
+        "SIMILAR",
+        "CURRENT",
+        "PREVIOUS",
+        "ENVIRONMENT",
+        "CLARIFY",
+        "UNAVAILABLE_FACT"
+      ]
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "referenceName": {
+      "type": "string"
+    },
+    "position": {
+      "type": "integer"
+    },
+    "department": {
+      "type": "string"
+    },
+    "conditions": {
+      "type": "string"
+    },
+    "requiredRatings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviews": {
+      "type": "boolean"
+    },
+    "clarification": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "requiredCriteria",
+    "scope",
+    "terms",
+    "referenceName",
+    "position",
+    "department",
+    "conditions",
+    "requiredRatings",
+    "reviews",
+    "clarification"
+  ],
+  "additionalProperties": false
+}

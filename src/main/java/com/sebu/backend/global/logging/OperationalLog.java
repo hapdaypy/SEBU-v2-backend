@@ -75,12 +75,38 @@ public final class OperationalLog {
             Map.of("dependency", "CONTENT_MODERATION", "reason", "UNAVAILABLE"), failure);
     }
 
+    public static void laboratoryRecommendationModel(String model, String promptVersion,
+                                                     long durationMs, long inputTokens, long outputTokens) {
+        String knownModel = model != null && model.matches("claude-[a-zA-Z0-9._-]{1,80}") ? model : "unknown";
+        String knownPrompt = promptVersion != null && promptVersion.matches("lab-review-v[0-9]{1,4}")
+                ? promptVersion : "unknown";
+        emit(Level.INFO, "laboratory_recommendation.model.completed", Map.of(
+                "model", knownModel, "promptVersion", knownPrompt,
+                "durationMs", durationMs, "inputTokens", inputTokens, "outputTokens", outputTokens), null);
+    }
+
     public static String route(HttpServletRequest request) {
         Object pattern = request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE);
         // 리소스 catch-all, 알 수 없는 경로와 원문 URI는 출력하지 않는다.
         if (!(pattern instanceof String route) || !route.startsWith("/api/")
             || route.contains("**") || route.length() > 200) return "UNMATCHED";
         return route;
+    }
+
+    public static void labChatCall(String stage, String model, String outcome, long started, long input, long output) {
+        String safeModel = model != null && model.matches("claude-[a-zA-Z0-9._-]{1,80}") ? model : "unknown";
+        emit(Level.INFO, "lab_chat.model.completed", Map.of("stage", code(stage), "model", safeModel,
+                "promptVersion", "lab-chat-v4", "outcome", code(outcome), "durationMs", (System.nanoTime()-started)/1000000,
+                "inputTokens", input, "outputTokens", output), null);
+    }
+
+    public static void labChatSearch(boolean vectorAvailable, int lexicalCount, int vectorCount) {
+        emit(Level.INFO, "lab_chat.search.completed", Map.of("mode", vectorAvailable ? "HYBRID" : "LEXICAL",
+                "lexicalCount", lexicalCount, "vectorCount", vectorCount), null);
+    }
+    public static void labChatInvalidAnswer(int validationLine) {
+        emit(Level.WARN, "lab_chat.validation.rejected", Map.of("errorCode", "CHAT_INVALID_ANSWER",
+                "validationLine", validationLine), null);
     }
 
     private static String method(HttpServletRequest request) {

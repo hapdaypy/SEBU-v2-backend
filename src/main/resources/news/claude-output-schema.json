@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "keywords",
+    "fieldMatches"
+  ],
+  "properties": {
+    "summary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fieldMatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "fieldName",
+          "reason",
+          "evidenceParagraph"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "fieldName": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidenceParagraph": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

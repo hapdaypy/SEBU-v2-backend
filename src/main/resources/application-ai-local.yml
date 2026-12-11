@@ -1,0 +1,52 @@
+# Dedicated local AI development. Do not activate with prod/crawler profiles.
+server:
+  address: 127.0.0.1
+  port: 18080
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration,classpath:db/ai-local
+  h2:
+    console:
+      enabled: false
+
+app:
+  auth:
+    local-qa:
+      enabled: true
+    csrf:
+      allowed-origins:
+        - http://localhost:15173
+        - http://127.0.0.1:15173
+        - http://localhost:18080
+        - http://127.0.0.1:18080
+    cookie:
+      secure: false
+    retention:
+      purge-cron: "-"
+    account:
+      recovery-token-cleanup-cron: "-"
+      anonymization-cron: "-"
+  laboratory-retention:
+    purge-cron: "-"
+  professor-crawler:
+    enabled: false
+  research-field-extraction:
+    enabled: false
+  research-field-promotion:
+    enabled: false
+  professor-promotion:
+    enabled: false
+  research-field-manual-split:
+    enabled: false
+  local-llm:
+    provider: ${SEBU_LLM_PROVIDER:openai}
+  news:
+    enabled: ${NEWS_ENABLED:false}
+    preview-enabled: ${NEWS_PREVIEW_ENABLED:false}
+    daily-import-enabled: ${NEWS_DAILY_IMPORT_ENABLED:false}
+    timeout: 45s
